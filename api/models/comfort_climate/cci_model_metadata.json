@@ -1,0 +1,119 @@
+{
+  "target": "Climate Comfort Index",
+  "prediction_type": "Regression",
+  "algorithm": "Ridge",
+  "forecast_horizon": "3 Days (t+1, t+2, t+3)",
+  "features": [
+    "cci_today",
+    "shortwave_radiation",
+    "temperature_2m_max",
+    "doy_cos",
+    "pressure_msl",
+    "cci_today_roll14_mean",
+    "wind_dir_cos",
+    "cloud_cover",
+    "wind_dir_sin",
+    "pressure_msl_range",
+    "cci_today_roll7_mean",
+    "pressure_msl_diff1",
+    "pressure_msl_lag3",
+    "temperature_2m_roll14_mean",
+    "relative_humidity_2m_roll14_mean",
+    "cci_today_lag7",
+    "wind_gusts_10m_roll14_mean",
+    "relative_humidity_2m",
+    "precipitation",
+    "pressure_msl_lag1",
+    "precipitation_roll14_mean",
+    "temperature_2m_lag3",
+    "pressure_msl_lag7",
+    "doy_sin",
+    "wind_gusts_10m_roll7_mean",
+    "temperature_2m_diff1",
+    "cloud_cover_roll3_mean",
+    "temperature_2m_lag2",
+    "whi_today",
+    "cloud_cover_roll7_mean",
+    "temperature_2m_roll7_mean",
+    "relative_humidity_2m_lag7",
+    "temperature_2m_lag7",
+    "dew_point_2m",
+    "dew_point_2m_lag7",
+    "pressure_msl_lag2",
+    "relative_humidity_2m_lag3",
+    "dew_point_2m_lag3",
+    "cloud_cover_roll14_mean",
+    "wind_speed_10m_lag1"
+  ],
+  "feature_importance": {
+    "cci_today_roll14_mean": 0.1155,
+    "cci_today": 0.0904,
+    "dew_point_2m_lag3": 0.053,
+    "dew_point_2m_lag7": 0.0415,
+    "relative_humidity_2m": 0.0403,
+    "dew_point_2m": 0.0402,
+    "cloud_cover_roll7_mean": 0.0392,
+    "precipitation_roll14_mean": 0.0331,
+    "wind_dir_sin": 0.0329,
+    "doy_sin": 0.0316,
+    "doy_cos": 0.0311,
+    "temperature_2m_lag7": 0.031,
+    "relative_humidity_2m_lag7": 0.0309,
+    "temperature_2m_lag3": 0.0309,
+    "relative_humidity_2m_roll14_mean": 0.0297
+  },
+  "metrics": {
+    "validation_2024_avg": {
+      "MAE": 7.027,
+      "RMSE": 9.1866,
+      "R2": 0.3028
+    },
+    "test_2025": {
+      "cci_t+1": {
+        "MAE": 6.4267,
+        "RMSE": 8.4757,
+        "R2": 0.4763
+      },
+      "cci_t+2": {
+        "MAE": 7.6078,
+        "RMSE": 9.831,
+        "R2": 0.297
+      },
+      "cci_t+3": {
+        "MAE": 7.7446,
+        "RMSE": 10.0738,
+        "R2": 0.2614
+      },
+      "average": {
+        "MAE": 7.2597,
+        "RMSE": 9.4601,
+        "R2": 0.3449
+      }
+    },
+    "test_2025_persistence_baseline": {
+      "cci_t+1": {
+        "MAE": 7.7042,
+        "RMSE": 10.0226,
+        "R2": 0.2677
+      },
+      "cci_t+2": {
+        "MAE": 9.5437,
+        "RMSE": 12.5648,
+        "R2": -0.1483
+      },
+      "cci_t+3": {
+        "MAE": 10.0428,
+        "RMSE": 13.3736,
+        "R2": -0.3018
+      },
+      "average": {
+        "MAE": 9.0969,
+        "RMSE": 11.987,
+        "R2": -0.0608
+      }
+    }
+  },
+  "training_period": "2020-01-01 to 2024-12-31",
+  "test_period": "2025",
+  "trained_at_utc": "2026-09-26T03:21:35+00:00"
+}

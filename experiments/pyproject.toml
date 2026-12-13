@@ -1,0 +1,33 @@
+[project]
+name = "at2-weather-experiments"
+version = "0.1.0"
+description = "AT2 Machine Learning as a Service - experimentation (Climate Comfort Index & Weather Hazard Category, Sydney)"
+authors = [{ name = "Kanishk Duggal" }]
+requires-python = ">=3.12"
+dependencies = [
+    "nba-features-25220462==0.2.0",  # custom AT1 package (TestPyPI)
+    "numpy==2.4.4",
+    "pandas==2.2.3",
+    "requests==2.33.1",
+    "scikit-learn==1.8.0",
+    "xgboost==3.4.1",
+    "joblib==1.5.3",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "jupyter>=1.0",
+    "utstd",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["weather_ml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

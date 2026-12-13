@@ -1,0 +1,109 @@
+{
+  "target": "Weather Hazard Category",
+  "prediction_type": "Multiclass Classification",
+  "algorithm": "XGBoost (tuned)",
+  "forecast_horizon": "7 Days (exactly t+7)",
+  "classes": {
+    "0": "Low Risk",
+    "1": "Moderate Risk",
+    "2": "High Risk",
+    "3": "Extreme Risk"
+  },
+  "features": [
+    "temperature_2m_roll14_mean",
+    "temperature_2m_min",
+    "cloud_cover_roll7_mean",
+    "wind_speed_10m_lag7",
+    "dew_point_2m",
+    "dew_point_2m_lag7",
+    "pressure_msl_lag7",
+    "wind_gusts_10m_lag7",
+    "temperature_2m",
+    "cci_today_roll14_mean",
+    "wind_gusts_10m_roll7_mean",
+    "precipitation_lag7",
+    "wind_speed_10m_lag3",
+    "precipitation_roll14_mean",
+    "pressure_msl",
+    "relative_humidity_2m_roll7_mean",
+    "cloud_cover_roll3_mean",
+    "precipitation_lag3",
+    "pressure_msl_diff1",
+    "wind_speed_10m_lag2",
+    "temperature_2m_roll3_mean",
+    "cloud_cover_lag1",
+    "dew_point_2m_lag3",
+    "cci_today_lag2",
+    "temperature_2m_diff1",
+    "relative_humidity_2m_lag1",
+    "temperature_2m_lag3",
+    "whi_today_lag7",
+    "cci_today_roll7_mean",
+    "temperature_2m_lag7",
+    "relative_humidity_2m_lag2",
+    "whi_today_roll14_mean",
+    "relative_humidity_2m_lag3",
+    "cci_today_lag7",
+    "cci_today_roll3_mean",
+    "dew_point_2m_lag2",
+    "wind_dir_cos",
+    "relative_humidity_2m_lag7",
+    "wind_dir_sin",
+    "pressure_msl_lag3"
+  ],
+  "feature_importance": {
+    "temperature_2m_diff1": 0.061799999326467514,
+    "cloud_cover_lag1": 0.05909999832510948,
+    "precipitation_lag7": 0.04899999871850014,
+    "wind_speed_10m_lag7": 0.04309999942779541,
+    "cci_today_lag7": 0.040699999779462814,
+    "relative_humidity_2m_lag7": 0.03970000147819519,
+    "dew_point_2m_lag3": 0.03660000115633011,
+    "relative_humidity_2m_lag1": 0.03240000084042549,
+    "wind_dir_sin": 0.027000000700354576,
+    "cci_today_lag2": 0.02630000002682209,
+    "pressure_msl_diff1": 0.026100000366568565,
+    "cci_today_roll14_mean": 0.02539999969303608,
+    "relative_humidity_2m_lag3": 0.02449999935925007,
+    "cloud_cover_roll7_mean": 0.024399999529123306,
+    "wind_gusts_10m_lag7": 0.024399999529123306
+  },
+  "metrics": {
+    "validation_2024_macro_F1": 0.26543709508343216,
+    "test_2025": {
+      "macro_F1": 0.2495,
+      "balanced_accuracy": 0.2533,
+      "accuracy": 0.486,
+      "weighted_F1": 0.4803
+    },
+    "test_2025_per_class_recall": {
+      "Low Risk": 0.4514,
+      "Moderate Risk": 0.5619,
+      "High Risk": 0.0,
+      "Extreme Risk": 0.0
+    },
+    "test_2025_baselines": {
+      "Baseline: majority class": {
+        "macro_F1": 0.1434,
+        "balanced_accuracy": 0.25,
+        "accuracy": 0.4022,
+        "weighted_F1": 0.2308
+      },
+      "Baseline: persistence (today's class)": {
+        "macro_F1": 0.2411,
+        "balanced_accuracy": 0.2408,
+        "accuracy": 0.4637,
+        "weighted_F1": 0.4645
+      },
+      "Baseline: monthly climatology": {
+        "macro_F1": 0.2773,
+        "balanced_accuracy": 0.293,
+        "accuracy": 0.5391,
+        "weighted_F1": 0.5239
+      }
+    }
+  },
+  "training_period": "2020-01-01 to 2024-12-31",
+  "test_period": "2025",
+  "trained_at_utc": "2026-09-26T03:22:06+00:00"
+}

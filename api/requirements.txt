@@ -1,0 +1,11 @@
+--extra-index-url https://test.pypi.org/simple/
+nba-features-25220462==0.2.0
+fastapi==0.141.1
+uvicorn[standard]==0.54.0
+scikit-learn==1.8.0
+xgboost==3.4.1
+numpy==2.4.4
+pandas==2.2.3
+scipy==1.17.1
+joblib==1.5.3
+requests==2.33.1
